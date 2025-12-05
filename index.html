@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Yuksel Dantel - Склад тканей</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-blue: #2C3E50;
+            --secondary-blue: #3498DB;
+            --accent-blue: #2980B9;
+            --light-blue: #ECF0F1;
+            --white: #FFFFFF;
+            --danger-color: #E74C3C;
+            --success-color: #27AE60;
+            --warning-color: #F39C12;
+        }
+        
+        body {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            line-height: 1.6;
+            padding: 0;
+            font-size: 16px;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Мобильный интерфейс */
+        .mobile-container {
+            max-width: 100%;
+            margin: 0 auto;
+            background-color: var(--white);
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Шапка приложения */
+        .app-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 20px 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .app-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .app-header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Навигация */
+        .app-nav {
+            display: flex;
+            background-color: var(--white);
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 100px;
+            z-index: 99;
+        }
+        
+        .nav-tab {
+            flex: 1;
+            padding: 15px 10px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-blue);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        
+        .nav-tab.active {
+            color: var(--secondary-blue);
+            border-bottom-color: var(--secondary-blue);
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+        
+        .nav-tab i {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+        
+        /* Контент приложения */
+        .app-content {
+            padding: 20px 15px;
+            padding-bottom: 80px; /* Для нижней навигации */
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Карточки */
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #E0E0E0;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-blue);
+        }
+        
+        /* Формы */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 0.95rem;
+        }
+        
+        input, select, button {
+            width: 100%;
+            padding: 14px 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 16px; /* Для предотвращения масштабирования в iOS */
+            background-color: var(--white);
+        }
+        
+        input:focus, select:focus {
+            border-color: var(--secondary-blue);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        /* Кнопки */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-blue);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover, .btn-primary:active {
+            background-color: var(--accent-blue);
+        }
+        
+        .btn-secondary {
+            background-color: #7f8c8d;
+            color: var(--white);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: var(--white);
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: var(--white);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            color: var(--white);
+        }
+        
+        /* Загрузка фото */
+        .photo-upload-area {
+            border: 2px dashed var(--secondary-blue);
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            background-color: rgba(52, 152, 219, 0.05);
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+        
+        .photo-upload-area i {
+            font-size: 3rem;
+            color: var(--secondary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .photo-preview {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .photo-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .photo-options .btn {
+            flex: 1;
+            padding: 12px;
+            font-size: 0.9rem;
+        }
+        
+        /* Список товаров */
+        .product-list {
+            margin-top: 20px;
+        }
+        
+        .product-item {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            border-left: 5px solid var(--secondary-blue);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        
+        .product-item:active {
+            transform: scale(0.98);
+        }
+        
+        .product-image {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+            border: 2px solid var(--light-blue);
+        }
+        
+        .product-info {
+            flex: 1;
+        }
+        
+        .product-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--primary-blue);
+        }
+        
+        .product-code {
+            color: #666;
+            font-size: 0.85rem;
+            background-color: #f5f5f5;
+            padding: 3px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+        
+        .product-quantity {
+            font-weight: 600;
+            color: var(--secondary-blue);
+            font-size: 1rem;
+        }
+        
+        .product-date {
+            font-size: 0.8rem;
+            color: #95a5a6;
+            margin-top: 5px;
+        }
+        
+        .product-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .action-btn {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        /* Отчеты */
+        .report-periods {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .period-btn {
+            flex: 1;
+            padding: 12px 10px;
+            text-align: center;
+            background-color: #f5f5f5;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .period-btn.active {
+            background-color: var(--secondary-blue);
+            color: var(--white);
+            border-color: var(--secondary-blue);
+        }
+        
+        .report-card {
+            background: linear-gradient(135deg, #f9f9f9 0%, var(--white) 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #E0E0E0;
+        }
+        
+        .report-title {
+            font-size: 1.1rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .report-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .report-details {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        /* Модальные окна */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            animation: fadeIn 0.3s;
+        }
+        
+        .modal-content {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-header {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 1.4rem;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #999;
+            cursor: pointer;
+            width: auto;
+            padding: 5px;
+        }
+        
+        /* Нижняя навигация */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--white);
+            display: flex;
+            padding: 10px 0;
+            border-top: 1px solid #eee;
+            z-index: 100;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 10px 5px;
+            color: #777;
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+        
+        .nav-item.active {
+            color: var(--secondary-blue);
+        }
+        
+        .nav-icon {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        /* Адаптивность */
+        @media (min-width: 768px) {
+            .mobile-container {
+                max-width: 500px;
+                margin: 20px auto;
+                min-height: calc(100vh - 40px);
+                border-radius: 20px;
+                overflow: hidden;
+            }
+            
+            body {
+                background-color: var(--primary-blue);
+                padding: 20px;
+            }
+        }
+        
+        /* Для iPad */
+        @media (min-width: 1024px) {
+            .mobile-container {
+                max-width: 800px;
+            }
+            
+            .app-content {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+            
+            .card {
+                margin-bottom: 0;
+            }
+            
+            #reportsTab {
+                grid-column: 1 / -1;
+            }
+        }
+        
+        /* Пустой состояние */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #95a5a6;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+            color: var(--secondary-blue);
+        }
+        
+        /* Уведомления */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            left: 20px;
+            background: var(--success-color);
+            color: var(--white);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s;
+            display: none;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        /* Кастомный скролл */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary-blue);
+            border-radius: 10px;
+        }
+        
+        /* Скрыть элементы ввода файлов */
+        #cameraInput, #galleryInput {
+            display: none;
+        }
+    </style>
+
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Yuksel Dantel">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+  }
+</script>
+
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- Шапка приложения -->
+        <header class="app-header">
+            <h1><i class="fas fa-warehouse"></i> Yuksel Dantel</h1>
+            <p>Система учета склада тканей</p>
+        </header>
+        
+        <!-- Навигация по вкладкам -->
+        <nav class="app-nav">
+            <div class="nav-tab active" data-tab="addTab">
+                <i class="fas fa-plus-circle"></i>
+                <span>Добавить</span>
+            </div>
+            <div class="nav-tab" data-tab="productsTab">
+                <i class="fas fa-boxes"></i>
+                <span>Товары</span>
+            </div>
+            <div class="nav-tab" data-tab="searchTab">
+                <i class="fas fa-search"></i>
+                <span>Поиск</span>
+            </div>
+            <div class="nav-tab" data-tab="reportsTab">
+                <i class="fas fa-chart-bar"></i>
+                <span>Отчеты</span>
+            </div>
+        </nav>
+        
+        <!-- Основное содержимое -->
+        <main class="app-content">
+            <!-- Вкладка добавления товара -->
+            <div id="addTab" class="tab-content active">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-plus"></i> Добавить ткань</h2>
+                    
+                    <form id="addProductForm">
+                        <div class="form-group">
+                            <label for="productName">Название ткани:</label>
+                            <input type="text" id="productName" placeholder="Например: Хлопок белый, Кружево" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productCode">Код ткани:</label>
+                            <input type="text" id="productCode" placeholder="Уникальный код (например: YD-001)" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productQuantity">Количество (метры):</label>
+                            <input type="number" id="productQuantity" placeholder="0.0" min="0" step="0.1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Фотография ткани:</label>
+                            <div class="photo-upload-area" id="photoUploadArea">
+                                <i class="fas fa-camera"></i>
+                                <p>Нажмите, чтобы добавить фото ткани</p>
+                                <p><small>Можно сделать фото или выбрать из галереи</small></p>
+                                
+                                <img id="photoPreview" class="photo-preview" alt="Предпросмотр фото">
+                                
+                                <div class="photo-options">
+                                    <button type="button" class="btn btn-primary" id="takePhotoBtn">
+                                        <i class="fas fa-camera"></i> Камера
+                                    </button>
+                                    <button type="button" class="btn btn-primary" id="choosePhotoBtn">
+                                        <i class="fas fa-image"></i> Галерея
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Сохранить ткань
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-history"></i> Последние добавленные</h2>
+                    <div id="recentProducts" class="product-list">
+                        <!-- Последние товары будут здесь -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Вкладка списка товаров -->
+            <div id="productsTab" class="tab-content">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-boxes"></i> Все ткани на складе <span id="productCount" style="color: var(--secondary-blue);">(0)</span></h2>
+                    <div id="allProducts" class="product-list">
+                        <!-- Все товары будут здесь -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Вкладка поиска -->
+            <div id="searchTab" class="tab-content">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-search"></i> Поиск ткани</h2>
+                    
+                    <div class="form-group">
+                        <label for="searchInput">Поиск по коду или названию:</label>
+                        <input type="text" id="searchInput" placeholder="Введите код или название ткани">
+                    </div>
+                    
+                    <button class="btn btn-primary" id="searchButton">
+                        <i class="fas fa-search"></i> Найти
+                    </button>
+                    <button class="btn btn-secondary" id="clearSearchButton">
+                        <i class="fas fa-times"></i> Очистить
+                    </button>
+                    
+                    <div id="searchResults" class="product-list" style="margin-top: 20px;">
+                        <!-- Результаты поиска будут здесь -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Вкладка отчетов -->
+            <div id="reportsTab" class="tab-content">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-chart-bar"></i> Отчеты склада</h2>
+                    
+                    <div class="report-periods">
+                        <div class="period-btn active" data-period="day">За день</div>
+                        <div class="period-btn" data-period="week">За неделю</div>
+                        <div class="period-btn" data-period="month">За месяц</div>
+                    </div>
+                    
+                    <div id="dayReport" class="report-period-content">
+                        <div class="report-card">
+                            <div class="report-title">
+                                <span>Добавлено сегодня</span>
+                                <span id="todayDate"></span>
+                            </div>
+                            <div class="report-value" id="todayAdded">0 м</div>
+                            <div class="report-details" id="todayDetails">Нет добавленных тканей за сегодня</div>
+                        </div>
+                        
+                        <div class="report-card">
+                            <div class="report-title">
+                                <span>Использовано сегодня</span>
+                            </div>
+                            <div class="report-value" id="todayUsed">0 м</div>
+                            <div class="report-details" id="todayUsedDetails">Нет использованных тканей за сегодня</div>
+                        </div>
+                        
+                        <div class="report-card">
+                            <div class="report-title">
+                                <span>Остаток на складе</span>
+                            </div>
+                            <div class="report-value" id="totalStock">0 м</div>
+                            <div class="report-details" id="totalStockDetails">Всего тканей: 0</div>
+                        </div>
+                    </div>
+                    
+                    <div id="weekReport" class="report-period-content" style="display: none;">
+                        <div class="report-card">
+                            <div class="report-title">
+                                <span>За неделю</span>
+                                <span id="weekRange"></span>
+                            </div>
+                            <div class="report-value" id="weekAdded">0 м</div>
+                            <div class="report-details" id="weekDetails">Нет добавленных тканей за неделю</div>
+                        </div>
+                        
+                        <div class="report-card">
+                            <div class="report-title">
+                                <span>Статистика недели</span>
+                            </div>
+                            <div id="weekStats" class="report-details">
+                                <p>Добавлено тканей: <strong id="weekAddedCount">0</strong></p>
+                                <p>Использовано тканей: <strong id="weekUsedCount">0 м</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="monthReport" class="report-period-content" style="display: none;">
+                        <div class="report-card">
+                            <div class="report-title">
+                                <span>За месяц</span>
+                                <span id="monthName"></span>
+                            </div>
+                            <div class="report-value" id="monthAdded">0 м</div>
+                            <div class="report-details" id="monthDetails">Нет добавленных тканей за месяц</div>
+                        </div>
+                        
+                        <div class="report-card">
+                            <div class="report-title">
+                                <span>Общая статистика</span>
+                            </div>
+                            <div id="monthStats" class="report-details">
+                                <p>Всего тканей на складе: <strong id="monthTotalProducts">0</strong></p>
+                                <p>Общий метраж: <strong id="monthTotalMeters">0 м</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Нижняя навигация -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active" data-tab="addTab">
+                <i class="fas fa-plus nav-icon"></i>
+                <span>Добавить</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="productsTab">
+                <i class="fas fa-box nav-icon"></i>
+                <span>Товары</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="searchTab">
+                <i class="fas fa-search nav-icon"></i>
+                <span>Поиск</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="reportsTab">
+                <i class="fas fa-chart-pie nav-icon"></i>
+                <span>Отчеты</span>
+            </a>
+        </nav>
+        
+        <!-- Модальное окно подтверждения удаления -->
+        <div class="modal-overlay" id="deleteModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title"><i class="fas fa-exclamation-triangle"></i> Удаление ткани</h3>
+                    <button class="close-modal" id="closeDeleteModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p id="deleteModalText">Вы действительно хотите удалить эту ткань?</p>
+                    <p style="margin-top: 15px; color: var(--danger-color); font-weight: 600;">
+                        <i class="fas fa-exclamation-circle"></i> Это действие невозможно отменить!
+                    </p>
+                </div>
+                <div class="modal-footer" style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn btn-secondary" id="cancelDelete">Отмена</button>
+                    <button class="btn btn-danger" id="confirmDelete">Удалить</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Модальное окно деталей товара -->
+        <div class="modal-overlay" id="productDetailModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title"><i class="fas fa-info-circle"></i> Детали ткани</h3>
+                    <button class="close-modal" id="closeProductModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <img id="detailProductImage" class="product-image" style="width: 150px; height: 150px; margin: 0 auto 15px; border: 3px solid var(--light-blue);" alt="Фото ткани">
+                        <h3 id="detailProductName" style="color: var(--primary-blue); margin-bottom: 5px;"></h3>
+                        <div id="detailProductCode" class="product-code" style="margin: 0 auto 10px; width: fit-content;"></div>
+                    </div>
+                    
+                    <div style="background-color: #f9f9f9; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                        <p><strong>Количество:</strong> <span id="detailProductQuantity" style="color: var(--secondary-blue); font-weight: 600;"></span></p>
+                        <p><strong>Дата добавления:</strong> <span id="detailProductDate"></span></p>
+                        <p><strong>Последнее обновление:</strong> <span id="detailProductUpdated"></span></p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adjustQuantity">Изменить количество (в метрах):</label>
+                        <input type="number" id="adjustQuantity" placeholder="Введите новое количество" step="0.1" min="0">
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-warning" id="decreaseQuantityBtn" style="flex: 1;">
+                            <i class="fas fa-minus"></i> Уменьшить на 1м
+                        </button>
+                        <button class="btn btn-primary" id="updateQuantityBtn" style="flex: 1;">
+                            <i class="fas fa-sync-alt"></i> Обновить
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Скрытые элементы для загрузки фото -->
+        <input type="file" id="cameraInput" accept="image/*" capture="environment">
+        <input type="file" id="galleryInput" accept="image/*">
+        
+        <!-- Уведомление -->
+        <div class="notification" id="notification">
+            <i class="fas fa-check-circle"></i>
+            <span id="notificationText">Товар успешно добавлен!</span>
+        </div>
+    </div>
+
+    <script>
+        // Массив для хранения товаров
+        let products = [];
+        let productToDelete = null;
+        let selectedProductId = null;
+        let currentPhotoBase64 = null;
+        
+        // Загружаем товары из localStorage при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedProducts = localStorage.getItem('yukselProducts');
+            if (savedProducts) {
+                products = JSON.parse(savedProducts);
+                displayAllProducts();
+                displayRecentProducts();
+                updateReports();
+                updateProductCount();
+            }
+            
+            // Инициализация даты в отчетах
+            initReportsDate();
+            
+            // Навигация по вкладкам
+            setupTabNavigation();
+            
+            // Обработчики форм
+            setupFormHandlers();
+            
+            // Обработчики модальных окон
+            setupModalHandlers();
+            
+            // Обработчики загрузки фото
+            setupPhotoHandlers();
+            
+            // Обработчики отчетов
+            setupReportHandlers();
+        });
+        
+        // Навигация по вкладкам
+        function setupTabNavigation() {
+            // Верхняя навигация
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Активируем вкладку
+                    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Показываем содержимое вкладки
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // Обновляем нижнюю навигацию
+                    document.querySelectorAll('.nav-item').forEach(item => {
+                        item.classList.remove('active');
+                        if (item.getAttribute('data-tab') === tabId) {
+                            item.classList.add('active');
+                        }
+                    });
+                    
+                    // Обновляем данные при переключении
+                    if (tabId === 'productsTab') {
+                        displayAllProducts();
+                    } else if (tabId === 'reportsTab') {
+                        updateReports();
+                    }
+                });
+            });
+            
+            // Нижняя навигация
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Активируем вкладку
+                    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Показываем содержимое вкладки
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // Обновляем верхнюю навигацию
+                    document.querySelectorAll('.nav-tab').forEach(tab => {
+                        tab.classList.remove('active');
+                        if (tab.getAttribute('data-tab') === tabId) {
+                            tab.classList.add('active');
+                        }
+                    });
+                    
+                    // Обновляем данные при переключении
+                    if (tabId === 'productsTab') {
+                        displayAllProducts();
+                    } else if (tabId === 'reportsTab') {
+                        updateReports();
+                    }
+                });
+            });
+        }
+        
+        // Обработчики форм
+        function setupFormHandlers() {
+            // Форма добавления товара
+            document.getElementById('addProductForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addProduct();
+            });
+            
+            // Кнопка поиска
+            document.getElementById('searchButton').addEventListener('click', searchProducts);
+            
+            // Кнопка очистки поиска
+            document.getElementById('clearSearchButton').addEventListener('click', function() {
+                document.getElementById('searchInput').value = '';
+                document.getElementById('searchResults').innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <p>Введите код или название для поиска</p>
+                    </div>
+                `;
+            });
+            
+            // Поиск при нажатии Enter
+            document.getElementById('searchInput').addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    searchProducts();
+                }
+            });
+        }
+        
+        // Обработчики модальных окон
+        function setupModalHandlers() {
+            // Модальное окно удаления
+            document.getElementById('closeDeleteModal').addEventListener('click', closeDeleteModal);
+            document.getElementById('cancelDelete').addEventListener('click', closeDeleteModal);
+            document.getElementById('confirmDelete').addEventListener('click', confirmDeleteProduct);
+            
+            // Закрытие модальных окон при клике на overlay
+            document.getElementById('deleteModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeDeleteModal();
+                }
+            });
+            
+            document.getElementById('productDetailModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeProductModal();
+                }
+            });
+            
+            // Модальное окно деталей товара
+            document.getElementById('closeProductModal').addEventListener('click', closeProductModal);
+            document.getElementById('updateQuantityBtn').addEventListener('click', updateProductQuantity);
+            document.getElementById('decreaseQuantityBtn').addEventListener('click', decreaseProductQuantity);
+            
+            // Обновление количества при нажатии Enter
+            document.getElementById('adjustQuantity').addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    updateProductQuantity();
+                }
+            });
+        }
+        
+        // Обработчики загрузки фото
+        function setupPhotoHandlers() {
+            const photoUploadArea = document.getElementById('photoUploadArea');
+            const takePhotoBtn = document.getElementById('takePhotoBtn');
+            const choosePhotoBtn = document.getElementById('choosePhotoBtn');
+            const cameraInput = document.getElementById('cameraInput');
+            const galleryInput = document.getElementById('galleryInput');
+            
+            // Открытие камеры
+            takePhotoBtn.addEventListener('click', function() {
+                cameraInput.click();
+            });
+            
+            // Выбор из галереи
+            choosePhotoBtn.addEventListener('click', function() {
+                galleryInput.click();
+            });
+            
+            // Обработка выбора фото из камеры
+            cameraInput.addEventListener('change', function(e) {
+                handleImageUpload(e.target.files[0]);
+                cameraInput.value = ''; // Сброс значения
+            });
+            
+            // Обработка выбора фото из галереи
+            galleryInput.addEventListener('change', function(e) {
+                handleImageUpload(e.target.files[0]);
+                galleryInput.value = ''; // Сброс значения
+            });
+            
+            // Клик на область загрузки
+            photoUploadArea.addEventListener('click', function() {
+                // На мобильных устройствах предлагаем выбор
+                if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+                    // Показываем выбор источника
+                    takePhotoBtn.click();
+                } else {
+                    // На десктопе просто открываем выбор файла
+                    galleryInput.click();
+                }
+            });
+        }
+        
+        // Обработчики отчетов
+        function setupReportHandlers() {
+            // Переключение периодов отчетов
+            document.querySelectorAll('.period-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const period = this.getAttribute('data-period');
+                    
+                    // Активируем кнопку
+                    document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Показываем соответствующий отчет
+                    document.querySelectorAll('.report-period-content').forEach(content => {
+                        content.style.display = 'none';
+                    });
+                    document.getElementById(period + 'Report').style.display = 'block';
+                    
+                    // Обновляем данные отчета
+                    updateReports();
+                });
+            });
+        }
+        
+        // Инициализация даты в отчетах
+        function initReportsDate() {
+            const now = new Date();
+            
+            // Сегодняшняя дата
+            const today = now.toLocaleDateString('ru-RU', { 
+                day: 'numeric', 
+                month: 'long',
+                year: 'numeric'
+            });
+            document.getElementById('todayDate').textContent = today;
+            
+            // Неделя
+            const weekStart = new Date(now.setDate(now.getDate() - now.getDay() + 1));
+            const weekEnd = new Date(weekStart);
+            weekEnd.setDate(weekEnd.getDate() + 6);
+            
+            const weekStartStr = weekStart.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+            const weekEndStr = weekEnd.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+            document.getElementById('weekRange').textContent = `${weekStartStr} - ${weekEndStr}`;
+            
+            // Месяц
+            const monthName = now.toLocaleDateString('ru-RU', { month: 'long' });
+            document.getElementById('monthName').textContent = monthName;
+        }
+        
+        // Обработка загрузки изображения
+        function handleImageUpload(file) {
+            if (!file || !file.type.match('image.*')) {
+                showNotification('Пожалуйста, выберите изображение', 'error');
+                return;
+            }
+            
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                currentPhotoBase64 = e.target.result;
+                document.getElementById('photoPreview').src = currentPhotoBase64;
+                document.getElementById('photoPreview').style.display = 'block';
+                document.getElementById('photoUploadArea').style.borderColor = 'var(--success-color)';
+                showNotification('Фото загружено успешно', 'success');
+            };
+            
+            reader.readAsDataURL(file);
+        }
+        
+        // Функция добавления товара
+        function addProduct() {
+            const name = document.getElementById('productName').value.trim();
+            const code = document.getElementById('productCode').value.trim();
+            const quantity = parseFloat(document.getElementById('productQuantity').value);
+            
+            if (!name || !code || isNaN(quantity)) {
+                showNotification('Заполните все обязательные поля', 'error');
+                return;
+            }
+            
+            // Проверяем, не существует ли уже товар с таким кодом
+            const existingProductIndex = products.findIndex(product => product.code === code);
+            
+            if (existingProductIndex >= 0) {
+                // Если товар существует, обновляем количество
+                products[existingProductIndex].quantity += quantity;
+                products[existingProductIndex].lastUpdated = new Date().toISOString();
+                
+                // Добавляем запись в историю
+                if (!products[existingProductIndex].history) {
+                    products[existingProductIndex].history = [];
+                }
+                
+                products[existingProductIndex].history.push({
+                    date: new Date().toISOString(),
+                    action: 'added',
+                    quantity: quantity
+                });
+                
+                showNotification(`Количество ткани "${name}" обновлено`, 'info');
+            } else {
+                // Если товара нет, добавляем новый
+                const defaultImage = 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80';
+                
+                const product = {
+                    id: Date.now(),
+                    name: name,
+                    code: code,
+                    quantity: quantity,
+                    image: currentPhotoBase64 || defaultImage,
+                    dateAdded: new Date().toISOString(),
+                    lastUpdated: new Date().toISOString(),
+                    history: [{ date: new Date().toISOString(), action: 'added', quantity: quantity }]
+                };
+                
+                products.push(product);
+                showNotification(`Ткань "${name}" добавлена на склад`, 'success');
+            }
+            
+            // Сохраняем в localStorage
+            saveProducts();
+            
+            // Обновляем отображение
+            displayAllProducts();
+            displayRecentProducts();
+            updateReports();
+            updateProductCount();
+            
+            // Очищаем форму
+            document.getElementById('addProductForm').reset();
+            document.getElementById('photoPreview').style.display = 'none';
+            document.getElementById('photoUploadArea').style.borderColor = 'var(--secondary-blue)';
+            currentPhotoBase64 = null;
+        }
+        
+        // Функция отображения всех товаров
+        function displayAllProducts() {
+            const allProductsContainer = document.getElementById('allProducts');
+            
+            if (products.length === 0) {
+                allProductsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-box-open"></i>
+                        <h3>Склад пуст</h3>
+                        <p>Добавьте ткани, используя вкладку "Добавить"</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Сортируем по дате добавления (новые сначала)
+            const sortedProducts = [...products].sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
+            
+            let html = '';
+            sortedProducts.forEach(product => {
+                html += createProductHTML(product, false);
+            });
+            
+            allProductsContainer.innerHTML = html;
+            
+            // Добавляем обработчики для кнопок
+            addProductEventListeners();
+        }
+        
+        // Функция отображения последних товаров
+        function displayRecentProducts() {
+            const recentContainer = document.getElementById('recentProducts');
+            
+            if (products.length === 0) {
+                recentContainer.innerHTML = `
+                    <div class="empty-state" style="padding: 20px;">
+                        <i class="fas fa-clock"></i>
+                        <p>Нет недавних добавлений</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Берем последние 3 товара
+            const sortedProducts = [...products].sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
+            const recentProducts = sortedProducts.slice(0, 3);
+            
+            let html = '';
+            recentProducts.forEach(product => {
+                html += createProductHTML(product, true);
+            });
+            
+            recentContainer.innerHTML = html;
+            
+            // Добавляем обработчики для кнопок
+            addProductEventListeners();
+        }
+        
+        // Функция создания HTML для товара
+        function createProductHTML(product, isRecent = false) {
+            const dateAdded = new Date(product.dateAdded).toLocaleDateString('ru-RU');
+            const lastUpdated = new Date(product.lastUpdated).toLocaleDateString('ru-RU');
+            
+            return `
+                <div class="product-item" data-id="${product.id}">
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-code">${product.code}</div>
+                        <div class="product-quantity">${product.quantity} м</div>
+                        <div class="product-date">
+                            <i class="far fa-calendar-alt"></i> Добавлено: ${dateAdded}
+                            ${dateAdded !== lastUpdated ? `<br><i class="fas fa-sync-alt"></i> Обновлено: ${lastUpdated}` : ''}
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="action-btn btn-primary" data-action="detail" data-id="${product.id}" title="Детали">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="action-btn btn-danger" data-action="delete" data-id="${product.id}" data-name="${product.name}" title="Удалить">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Обновление счетчика товаров
+        function updateProductCount() {
+            const productCount = document.getElementById('productCount');
+            productCount.textContent = `(${products.length})`;
+        }
+        
+        // Функция поиска товаров
+        function searchProducts() {
+            const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
+            const searchResults = document.getElementById('searchResults');
+            
+            if (!searchTerm) {
+                searchResults.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <p>Введите код или название для поиска</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const foundProducts = products.filter(product => 
+                product.code.toLowerCase().includes(searchTerm) || 
+                product.name.toLowerCase().includes(searchTerm)
+            );
+            
+            if (foundProducts.length === 0) {
+                searchResults.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <p>Ткань не найдена</p>
+                        <p><small>Попробуйте другой код или название</small></p>
+                    </div>
+                `;
+            } else {
+                let html = '';
+                foundProducts.forEach(product => {
+                    html += createProductHTML(product);
+                });
+                searchResults.innerHTML = html;
+                
+                // Добавляем обработчики для кнопок
+                addProductEventListeners();
+            }
+        }
+        
+        // Добавление обработчиков событий для товаров
+        function addProductEventListeners() {
+            // Кнопки удаления
+            document.querySelectorAll('[data-action="delete"]').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    const productName = this.getAttribute('data-name');
+                    openDeleteModal(productId, productName);
+                });
+            });
+            
+            // Кнопки просмотра деталей
+            document.querySelectorAll('[data-action="detail"]').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    openProductDetailModal(productId);
+                });
+            });
+        }
+        
+        // Открытие модального окна удаления
+        function openDeleteModal(productId, productName) {
+            productToDelete = productId;
+            
+            const product = products.find(p => p.id === productId);
+            const modalText = document.getElementById('deleteModalText');
+            
+            modalText.innerHTML = `
+                Вы действительно хотите удалить ткань <strong>"${productName}"</strong>?<br><br>
+                <div style="background-color: #f8f9fa; padding: 10px; border-radius: 5px; margin: 10px 0;">
+                    <small>Код: ${product.code}</small><br>
+                    <small>Количество на складе: ${product.quantity} м</small>
+                </div>
+            `;
+            
+            document.getElementById('deleteModal').style.display = 'flex';
+        }
+        
+        // Закрытие модального окна удаления
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+            productToDelete = null;
+        }
+        
+        // Подтверждение удаления товара
+        function confirmDeleteProduct() {
+            if (productToDelete) {
+                const productIndex = products.findIndex(product => product.id === productToDelete);
+                
+                if (productIndex >= 0) {
+                    const productName = products[productIndex].name;
+                    products.splice(productIndex, 1);
+                    
+                    showNotification(`Ткань "${productName}" удалена со склада`, 'warning');
+                    
+                    // Сохраняем в localStorage
+                    saveProducts();
+                    
+                    // Обновляем отображение
+                    displayAllProducts();
+                    displayRecentProducts();
+                    updateReports();
+                    updateProductCount();
+                    
+                    // Закрываем модальное окно
+                    closeDeleteModal();
+                }
+            }
+        }
+        
+        // Открытие модального окна деталей товара
+        function openProductDetailModal(productId) {
+            selectedProductId = productId;
+            const product = products.find(p => p.id === productId);
+            
+            if (!product) return;
+            
+            document.getElementById('detailProductImage').src = product.image;
+            document.getElementById('detailProductName').textContent = product.name;
+            document.getElementById('detailProductCode').textContent = product.code;
+            document.getElementById('detailProductQuantity').textContent = product.quantity + ' м';
+            document.getElementById('detailProductDate').textContent = new Date(product.dateAdded).toLocaleDateString('ru-RU');
+            document.getElementById('detailProductUpdated').textContent = new Date(product.lastUpdated).toLocaleDateString('ru-RU');
+            document.getElementById('adjustQuantity').value = product.quantity;
+            
+            document.getElementById('productDetailModal').style.display = 'flex';
+        }
+        
+        // Закрытие модального окна деталей товара
+        function closeProductModal() {
+            document.getElementById('productDetailModal').style.display = 'none';
+            selectedProductId = null;
+        }
+        
+        // Обновление количества товара
+        function updateProductQuantity() {
+            if (!selectedProductId) return;
+            
+            const newQuantity = parseFloat(document.getElementById('adjustQuantity').value);
+            if (isNaN(newQuantity) || newQuantity < 0) {
+                showNotification('Введите корректное количество', 'error');
+                return;
+            }
+            
+            const productIndex = products.findIndex(p => p.id === selectedProductId);
+            if (productIndex >= 0) {
+                const oldQuantity = products[productIndex].quantity;
+                const difference = newQuantity - oldQuantity;
+                
+                products[productIndex].quantity = newQuantity;
+                products[productIndex].lastUpdated = new Date().toISOString();
+                
+                // Добавляем запись в историю
+                if (!products[productIndex].history) {
+                    products[productIndex].history = [];
+                }
+                
+                products[productIndex].history.push({
+                    date: new Date().toISOString(),
+                    action: difference > 0 ? 'added' : 'removed',
+                    quantity: Math.abs(difference)
+                });
+                
+                showNotification(`Количество ткани обновлено до ${newQuantity} м`, 'success');
+                
+                // Сохраняем в localStorage
+                saveProducts();
+                
+                // Обновляем отображение
+                displayAllProducts();
+                displayRecentProducts();
+                updateReports();
+                
+                // Обновляем данные в модальном окне
+                openProductDetailModal(selectedProductId);
+            }
+        }
+        
+        // Уменьшение количества товара на 1 метр
+        function decreaseProductQuantity() {
+            if (!selectedProductId) return;
+            
+            const productIndex = products.findIndex(p => p.id === selectedProductId);
+            if (productIndex >= 0) {
+                if (products[productIndex].quantity > 0) {
+                    products[productIndex].quantity -= 1;
+                    products[productIndex].lastUpdated = new Date().toISOString();
+                    
+                    // Добавляем запись в историю
+                    if (!products[productIndex].history) {
+                        products[productIndex].history = [];
+                    }
+                    
+                    products[productIndex].history.push({
+                        date: new Date().toISOString(),
+                        action: 'removed',
+                        quantity: 1
+                    });
+                    
+                    showNotification(`Количество ткани уменьшено на 1 метр`, 'info');
+                    
+                    // Сохраняем в localStorage
+                    saveProducts();
+                    
+                    // Обновляем отображение
+                    displayAllProducts();
+                    displayRecentProducts();
+                    updateReports();
+                    
+                    // Обновляем данные в модальном окне
+                    openProductDetailModal(selectedProductId);
+                } else {
+                    showNotification('Количество ткани уже равно 0', 'warning');
+                }
+            }
+        }
+        
+        // Обновление отчетов
+        function updateReports() {
+            const now = new Date();
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const weekAgo = new Date(today);
+            weekAgo.setDate(weekAgo.getDate() - 7);
+            const monthAgo = new Date(today);
+            monthAgo.setMonth(monthAgo.getMonth() - 1);
+            
+            // Статистика за день
+            const todayAdded = products
+                .filter(p => new Date(p.dateAdded) >= today)
+                .reduce((sum, p) => sum + p.quantity, 0);
+            
+            const todayUsed = products
+                .flatMap(p => p.history ? p.history.filter(h => 
+                    new Date(h.date) >= today && h.action === 'removed'
+                ) : [])
+                .reduce((sum, h) => sum + h.quantity, 0);
+            
+            const totalStock = products.reduce((sum, p) => sum + p.quantity, 0);
+            const totalProducts = products.length;
+            
+            document.getElementById('todayAdded').textContent = todayAdded.toFixed(1) + ' м';
+            document.getElementById('todayUsed').textContent = todayUsed.toFixed(1) + ' м';
+            document.getElementById('totalStock').textContent = totalStock.toFixed(1) + ' м';
+            document.getElementById('totalStockDetails').textContent = `Всего тканей: ${totalProducts}`;
+            
+            if (todayAdded > 0) {
+                const todayProducts = products.filter(p => new Date(p.dateAdded) >= today);
+                document.getElementById('todayDetails').textContent = 
+                    `Добавлено ${todayProducts.length} тканей сегодня`;
+            }
+            
+            if (todayUsed > 0) {
+                document.getElementById('todayUsedDetails').textContent = 
+                    `Использовано тканей сегодня: ${todayUsed.toFixed(1)} м`;
+            }
+            
+            // Статистика за неделю
+            const weekAdded = products
+                .filter(p => new Date(p.dateAdded) >= weekAgo)
+                .reduce((sum, p) => sum + p.quantity, 0);
+            
+            const weekUsed = products
+                .flatMap(p => p.history ? p.history.filter(h => 
+                    new Date(h.date) >= weekAgo && h.action === 'removed'
+                ) : [])
+                .reduce((sum, h) => sum + h.quantity, 0);
+            
+            document.getElementById('weekAdded').textContent = weekAdded.toFixed(1) + ' м';
+            
+            if (weekAdded > 0) {
+                const weekProducts = products.filter(p => new Date(p.dateAdded) >= weekAgo);
+                document.getElementById('weekDetails').textContent = 
+                    `Добавлено ${weekProducts.length} тканей за неделю`;
+                
+                document.getElementById('weekAddedCount').textContent = weekProducts.length;
+                document.getElementById('weekUsedCount').textContent = weekUsed.toFixed(1) + ' м';
+            }
+            
+            // Статистика за месяц
+            const monthAdded = products
+                .filter(p => new Date(p.dateAdded) >= monthAgo)
+                .reduce((sum, p) => sum + p.quantity, 0);
+            
+            document.getElementById('monthAdded').textContent = monthAdded.toFixed(1) + ' м';
+            
+            if (monthAdded > 0) {
+                const monthProducts = products.filter(p => new Date(p.dateAdded) >= monthAgo);
+                document.getElementById('monthDetails').textContent = 
+                    `Добавлено ${monthProducts.length} тканей за месяц`;
+            }
+            
+            // Общая статистика
+            document.getElementById('monthTotalProducts').textContent = totalProducts;
+            document.getElementById('monthTotalMeters').textContent = totalStock.toFixed(1) + ' м';
+        }
+        
+        // Функция сохранения товаров в localStorage
+        function saveProducts() {
+            localStorage.setItem('yukselProducts', JSON.stringify(products));
+        }
+        
+        // Функция показа уведомлений
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            // Устанавливаем цвет в зависимости от типа
+            let backgroundColor;
+            let icon;
+            
+            switch(type) {
+                case 'success':
+                    backgroundColor = 'var(--success-color)';
+                    icon = 'fa-check-circle';
+                    break;
+                case 'error':
+                    backgroundColor = 'var(--danger-color)';
+                    icon = 'fa-exclamation-circle';
+                    break;
+                case 'warning':
+                    backgroundColor = 'var(--warning-color)';
+                    icon = 'fa-exclamation-triangle';
+                    break;
+                case 'info':
+                    backgroundColor = 'var(--secondary-blue)';
+                    icon = 'fa-info-circle';
+                    break;
+                default:
+                    backgroundColor = 'var(--success-color)';
+                    icon = 'fa-check-circle';
+            }
+            
+            notification.style.backgroundColor = backgroundColor;
+            notification.innerHTML = `<i class="fas ${icon}"></i> <span id="notificationText">${message}</span>`;
+            notification.style.display = 'flex';
+            
+            // Скрываем уведомление через 3 секунды
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Добавляем несколько примеров товаров при первом запуске
+        if (products.length === 0) {
+            const exampleProducts = [
+                {
+                    id: 1,
+                    name: "Хлопок белый",
+                    code: "YD-001",
+                    quantity: 150.5,
+                    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    dateAdded: new Date().toISOString(),
+                    lastUpdated: new Date().toISOString(),
+                    history: [{ date: new Date().toISOString(), action: 'added', quantity: 150.5 }]
+                },
+                {
+                    id: 2,
+                    name: "Кружево декоративное",
+                    code: "YD-002",
+                    quantity: 85.5,
+                    image: "https://images.unsplash.com/photo-1598701425451-5c0c7d341d6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    dateAdded: new Date(Date.now() - 86400000).toISOString(), // Вчера
+                    lastUpdated: new Date(Date.now() - 86400000).toISOString(),
+                    history: [{ date: new Date(Date.now() - 86400000).toISOString(), action: 'added', quantity: 85.5 }]
+                },
+                {
+                    id: 3,
+                    name: "Ткань голубая",
+                    code: "YD-003",
+                    quantity: 75.0,
+                    image: "https://images.unsplash.com/photo-1552419272-b88c8c8dbe7c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    dateAdded: new Date(Date.now() - 172800000).toISOString(), // 2 дня назад
+                    lastUpdated: new Date(Date.now() - 172800000).toISOString(),
+                    history: [{ date: new Date(Date.now() - 172800000).toISOString(), action: 'added', quantity: 75 }]
+                }
+            ];
+            
+            products = exampleProducts;
+            saveProducts();
+            displayAllProducts();
+            displayRecentProducts();
+            updateReports();
+            updateProductCount();
+        }
+    </script>
+</body>
+</html>
